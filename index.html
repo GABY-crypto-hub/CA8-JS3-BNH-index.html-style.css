@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="author" content="Gabriella Kulondwa">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bear Ninja Hunter Game 🐻🥷🏹</title>
+  <link rel="stylesheet" href="C:\Users\gabri\OneDrive\Desktop\html\style.css">
+</head>
+<body>
+
+  <h1>🐻 Bear Ninja Hunter 🥷</h1>
+  <p id="result-text">Let's play!</p>
+
+  <script>
+   
+    const choices = ["bear", "ninja", "hunter"];
+    let playerName = prompt("Welcome to Bear Ninja Hunter! What is your name?");
+    if (!playerName) {
+      alert("Game cancelled. Please refresh the page to play again.");
+    } else {
+      alert("Hello " + playerName + "! Let's play Bear Ninja Hunter!");
+    }
+    let playAgain = true;
+
+    while (playAgain && playerName) {
+ 
+      let playerChoice = prompt("Type your choice: Bear, Ninja, or Hunter").toLowerCase();
+
+      if (!playerChoice || !choices.includes(playerChoice)) {
+        alert("Invalid choice! Please type Bear, Ninja, or Hunter exactly as shown.");
+        break;
+      }
+      const randomIndex = Math.floor(Math.random() * choices.length);
+      const computerChoice = choices[randomIndex];
+
+      // Step 5: Determine winner
+      let result = "";
+
+      if (playerChoice === computerChoice) {
+        result = "It's a tie!";
+      } else if (
+        (playerChoice === "bear" && computerChoice === "ninja") ||
+        (playerChoice === "ninja" && computerChoice === "hunter") ||
+        (playerChoice === "hunter" && computerChoice === "bear")
+      ) {
+        result = playerName + " wins! 🎉";
+      } else {
+        result = "Computer wins! 💻";
+      }
+
+      // Step 6: Display result
+      alert(
+        "You chose: " + playerChoice +
+        "\nComputer chose: " + computerChoice +
+        "\nResult: " + result
+      );
+
+      // Update the result on the page
+      document.getElementById("result-text").innerText =
+        "You chose " + playerChoice +
+        ", computer chose " + computerChoice +
+        ". " + result;
+
+      // Ask if player wants to play again
+      let again = prompt("Do you want to play again? (yes or no)").toLowerCase();
+      if (again !== "yes") {
+        playAgain = false;
+        alert("Thanks for playing, " + playerName + "! See you next time! 👋");
+      }
+    }
+  </script>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="author" content="Gabriella Kulondwa">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bear Ninja Hunter Game 🐻🥷🏹</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <h1>🐻 Bear Ninja Hunter 🥷</h1>
+  <p id="result-text">Let's play!</p>
+
+  <script>
+    const choices = ["bear", "ninja", "hunter"];
+
+    let playerName = prompt("Welcome to Bear Ninja Hunter! What is your name?");
+    if (!playerName) {
+      alert("Game cancelled. Please refresh the page to play again.");
+    } else {
+      alert("Hello " + playerName + "! Let's play Bear Ninja Hunter!");
+    }
+
+    // Step 3: Game loop
+    let playAgain = true;
+
+    while (playAgain && playerName) {
+      // Ask player choice
+      let playerChoice = prompt("Type your choice: Bear, Ninja, or Hunter").toLowerCase();
+
+      // Validate input
+      if (!playerChoice || !choices.includes(playerChoice)) {
+        alert("Invalid choice! Please type Bear, Ninja, or Hunter exactly as shown.");
+        break;
+      }
+
+      // Step 4: Computer randomly chooses
+      const randomIndex = Math.floor(Math.random() * choices.length);
+      const computerChoice = choices[randomIndex];
+
+      // Step 5: Determine winner
+      let result = "";
+
+      if (playerChoice === computerChoice) {
+        result = "It's a tie!";
+      } else if (
+        (playerChoice === "bear" && computerChoice === "ninja") ||
+        (playerChoice === "ninja" && computerChoice === "hunter") ||
+        (playerChoice === "hunter" && computerChoice === "bear")
+      ) {
+        result = playerName + " wins! 🎉";
+      } else {
+        result = "Computer wins! 💻";
+      }
+
+      // Step 6: Display result
+      alert(
+        "You chose: " + playerChoice +
+        "\nComputer chose: " + computerChoice +
+        "\nResult: " + result
+      );
+
+      // Update the result on the page
+      document.getElementById("result-text").innerText =
+        "You chose " + playerChoice +
+        ", computer chose " + computerChoice +
+        ". " + result;
+
+      // Ask if player wants to play again
+      let again = prompt("Do you want to play again? (yes or no)").toLowerCase();
+      if (again !== "yes") {
+        playAgain = false;
+        alert("Thanks for playing, " + playerName + "! See you next time! 👋");
+      }
+    }
+  </script>
+
+</body>
+</html>
